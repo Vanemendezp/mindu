@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindú — Tesoros desde la India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --sand: #E8DDD0;
+    --terracotta: #C4714A;
+    --terracotta-light: #D4855E;
+    --earth: #8B6347;
+    --ink: #2C2118;
+    --ink-light: #5C4A38;
+    --gold: #C9A96E;
+    --gold-light: #E2C99A;
+    --white: #FDFAF5;
+    --green-sage: #6B7C5C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── ANNOUNCE BAR ─── */
+  .announce-bar {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-align: center;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    overflow: hidden;
+  }
+  .announce-bar span { white-space: nowrap; }
+  .announce-bar .dot { opacity: 0.4; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .nav-icons button, .nav-icons a {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .nav-icons button:hover, .nav-icons a:hover { color: var(--terracotta); }
+
+  .cart-badge {
+    background: var(--terracotta);
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    height: 92vh;
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4.5vw, 64px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink-light);
+    max-width: 360px;
+    margin-bottom: 40px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--earth); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 14px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--sand);
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 40px;
+    left: -20px;
+    background: var(--white);
+    padding: 16px 24px;
+    border-left: 3px solid var(--terracotta);
+    box-shadow: 0 8px 32px rgba(44,33,24,0.12);
+  }
+  .hero-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--terracotta);
+    line-height: 1;
+  }
+  .hero-badge .text {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-top: 4px;
+  }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--ink);
+    padding: 28px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-item:first-child { padding-left: 0; }
+
+  .trust-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .trust-text strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+  .trust-text span {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--terracotta); }
+
+  /* ─── PRODUCTS ─── */
+  .products-section {
+    padding: 80px 80px;
+    background: var(--white);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .product-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+
+  /* product image styles */
+  .product-img-wrap img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s ease; display:block; }
+
+  .product-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--terracotta);
+    color: white;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .product-wishlist {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 14px;
+  }
+  .product-card:hover .product-wishlist { opacity: 1; }
+
+  .product-atc {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    color: var(--gold-light);
+    border: none;
+    padding: 12px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+  .product-card:hover .product-atc { transform: translateY(0); }
+
+  .product-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .star { color: var(--gold); font-size: 11px; }
+  .star-count { font-size: 10px; color: var(--ink-light); margin-left: 4px; letter-spacing: 0.05em; }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .product-origin {
+    font-size: 10px;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .product-price {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .product-cuotas {
+    font-size: 10px;
+    color: var(--green-sage);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  .products-cta {
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  /* ─── STORY SECTION ─── */
+  .story-section {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+  }
+
+  .story-img-side {
+    position: relative;
+    overflow: hidden;
+    background: var(--sand);
+  }
+
+  .story-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #A0785A 0%, #6B4A30 60%, #3D2A1A 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    min-height: 520px;
+  }
+
+  .story-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .story-text-side {
+    padding: 80px 80px 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .story-text-side .section-eyebrow { text-align: left; }
+  .story-text-side .section-title { text-align: left; font-size: 36px; margin-bottom: 24px; }
+
+  .story-body {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-light);
+    margin-bottom: 32px;
+  }
+
+  .story-firma {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--terracotta);
+    margin-top: 16px;
+  }
+
+  /* ─── COLLECTIONS ─── */
+  .collections-section {
+    padding: 80px 80px;
+    background: var(--white);
+  }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    height: 480px;
+  }
+
+  .collection-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+  }
+
+  .c-bolsos { background: linear-gradient(160deg, #B07A52 0%, #5C3018 100%); }
+  .c-joyas  { background: linear-gradient(160deg, #7A6B5A 0%, #3D2E20 100%); }
+  .c-chaquetas { background: linear-gradient(160deg, #5C7A6B 0%, #2C4A3A 100%); }
+
+  .collection-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 50%);
+  }
+
+  .collection-info { position: relative; z-index: 1; }
+
+  .collection-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+  }
+
+  .collection-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .collection-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .collection-card:hover .collection-link { gap: 14px; }
+
+  .collection-card:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201,169,110,0.4);
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  /* ─── REVIEWS ─── */
+  .reviews-section {
+    background: var(--cream);
+    padding: 80px;
+  }
+
+  .reviews-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  .reviews-rating {
+    text-align: right;
+  }
+  .rating-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; }
+  .rating-count { font-size: 11px; color: var(--ink-light); margin-top: 4px; letter-spacing: 0.05em; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .review-card {
+    background: var(--white);
+    padding: 28px;
+    border-left: 2px solid var(--sand);
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: var(--terracotta); }
+
+  .review-stars { color: var(--gold); font-size: 12px; letter-spacing: 2px; margin-bottom: 14px; }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .review-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    flex-shrink: 0;
+  }
+  .av1 { background: var(--terracotta); }
+  .av2 { background: var(--earth); }
+  .av3 { background: var(--green-sage); }
+
+  .review-name { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--ink); }
+  .review-verified { font-size: 10px; color: var(--green-sage); letter-spacing: 0.05em; }
+
+  /* ─── EMAIL CAPTURE ─── */
+  .email-section {
+    background: var(--ink);
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .email-text .section-eyebrow { text-align: left; color: var(--gold); }
+
+  .email-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .email-title em { font-style: italic; color: var(--gold); }
+
+  .email-sub {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .email-form { display: flex; flex-direction: column; gap: 12px; }
+
+  .email-input {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    padding: 16px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .email-input::placeholder { color: rgba(255,255,255,0.3); }
+  .email-input:focus { border-color: var(--gold); }
+
+  .email-submit {
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .email-submit:hover { background: var(--terracotta-light); }
+
+  .email-wsp {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .email-wsp:hover { color: var(--gold-light); }
+
+  .email-privacy {
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-section {
+    padding: 80px;
+    background: var(--white);
+  }
+
+  .faq-section .section-header { margin-bottom: 40px; }
+
+  .faq-list { max-width: 720px; margin: 0 auto; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    text-align: left;
+    gap: 16px;
+  }
+
+  .faq-icon {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--sand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--terracotta);
+    transition: transform 0.25s, background 0.2s;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--terracotta); color: white; border-color: var(--terracotta); }
+
+  .faq-answer {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink-light);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    padding-bottom: 0;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 200px;
+    padding-bottom: 22px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 60px 80px 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 16px;
+    text-decoration: none;
+  }
+
+  .footer-about {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-col h4 {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .payment-icons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .payment-chip {
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wsp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 200;
+    background: #25D366;
+    color: white;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wsp-float:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+
+  .wsp-tooltip {
+    position: fixed;
+    bottom: 90px;
+    right: 28px;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    padding: 8px 14px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .wsp-float:hover + .wsp-tooltip { opacity: 1; }
+
+  /* ─── SVG ICONS ─── */
+  .icon-india { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  <span>🇮🇳 &nbsp;Seleccionado personalmente en India</span>
+  <span class="dot">·</span>
+  <span>Envíos a todo Chile en 3–5 días hábiles</span>
+  <span class="dot">·</span>
+  <span>30 días de garantía en cada compra</span>
+  <span class="dot">·</span>
+  <span>Cuotas con Mercado Pago</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#">Tienda</a></li>
+    <li><a href="#">Bolsos</a></li>
+    <li><a href="#">Chaquetas</a></li>
+    <li><a href="#">Joyas</a></li>
+  </ul>
+
+  <a href="#" class="logo-wrap">
+    <img src="https://www.shopmindu.com/cdn/shop/files/MINDU_1.png?v=1728595338&width=300" alt="Mindú" style="height:36px;width:auto;display:block;">
+  </a>
+
+  <div class="nav-icons">
+    <a href="#">Nuestra historia</a>
+    <button>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Hecho a mano en India</div>
+    <h1 class="hero-title">
+      Piezas únicas<br>
+      con <em>alma</em> y<br>
+      con historia
+    </h1>
+    <p class="hero-sub">
+      Cada bolso, chaqueta y joya fue seleccionado personalmente por Josefina en sus viajes a India. Artesanía real, directa del origen.
+    </p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">Ver colección</a>
+      <a href="#story" class="btn-secondary">Nuestra historia</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="https://www.shopmindu.com/cdn/shop/files/ChaquetaTangiPink-4.jpg?v=1730224267&width=1200" alt="Mindú — piezas artesanales desde India" class="hero-img" style="object-position:center top;">
+    <div class="hero-badge">
+      <div class="num">+99</div>
+      <div class="text">Clientas felices</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="trust-icon">🇮🇳</span>
+    <div class="trust-text">
+      <strong>100% auténtico</strong>
+      <span>Directo desde artesanos de India</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">📦</span>
+    <div class="trust-text">
+      <strong>Despacho rápido</strong>
+      <span>3–5 días hábiles a todo Chile</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">🔄</span>
+    <div class="trust-text">
+      <strong>30 días de garantía</strong>
+      <span>Sin preguntas, sin complicaciones</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">💳</span>
+    <div class="trust-text">
+      <strong>Cuotas sin interés</strong>
+      <span>Mercado Pago · Redcompra · Transf.</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <p class="section-eyebrow">Nuestros favoritos</p>
+    <h2 class="section-title">Piezas que <em>enamoran</em></h2>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://www.shopmindu.com/cdn/shop/files/Tote_Odisha-1.jpg?v=1730220726&width=600" alt="Tote Odisha Velvet con Cierre">
+        <span class="product-tag">Favorita</span>
+        <button class="product-wishlist">♡</button>
+        <button class="product-atc">Agregar al carrito</button>
+      </div>
+      <div class="product-stars">
+        <span class="star">★★★★★</span>
+        <span class="star-count">(28)</span>
+      </div>
+      <p class="product-name">Tote Odisha Velvet con Cierre</p>
+      <p class="product-origin">India · Algodón orgánico</p>
+      <p class="product-price">$49.990 CLP</p>
+      <p class="product-cuotas">3 cuotas de $16.663 sin interés</p>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://www.shopmindu.com/cdn/shop/files/ChaquetaNagirMorada-5.jpg?v=1730223720&width=600" alt="Chaqueta Velvet Reversible Selva Morada">
+        <span class="product-tag">Nuevo</span>
+        <button class="product-wishlist">♡</button>
+        <button class="product-atc">Agregar al carrito</button>
+      </div>
+      <div class="product-stars">
+        <span class="star">★★★★★</span>
+        <span class="star-count">(14)</span>
+      </div>
+      <p class="product-name">Chaqueta Velvet Reversible Selva</p>
+      <p class="product-origin">India · Velvet artesanal</p>
+      <p class="product-price">$85.990 CLP</p>
+      <p class="product-cuotas">6 cuotas de $14.331 sin interés</p>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://www.shopmindu.com/cdn/shop/files/IMG_3958.jpg?v=1749668508&width=600" alt="Collar Coral Rojo">
+        <span class="product-tag">Favorita</span>
+        <button class="product-wishlist">♡</button>
+        <button class="product-atc">Agregar al carrito</button>
+      </div>
+      <div class="product-stars">
+        <span class="star">★★★★★</span>
+        <span class="star-count">(41)</span>
+      </div>
+      <p class="product-name">Collar Coral Rojo</p>
+      <p class="product-origin">India · Natural y liviano</p>
+      <p class="product-price">$28.990 CLP</p>
+      <p class="product-cuotas">3 cuotas de $9.663 sin interés</p>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://www.shopmindu.com/cdn/shop/files/IMG_3866.jpg?v=1749602662&width=600" alt="Aros Prisma Geométricos">
+        <button class="product-wishlist">♡</button>
+        <button class="product-atc">Agregar al carrito</button>
+      </div>
+      <div class="product-stars">
+        <span class="star">★★★★★</span>
+        <span class="star-count">(19)</span>
+      </div>
+      <p class="product-name">Aros Prisma Geométricos</p>
+      <p class="product-origin">India · Acrílico artesanal</p>
+      <p class="product-price">$19.990 CLP</p>
+      <p class="product-cuotas">3 cuotas de $6.663 sin interés</p>
+    </div>
+
+  </div>
+
+  <div class="products-cta">
+    <a href="#" class="btn-secondary">Ver toda la colección</a>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section" id="story">
+  <div class="story-img-side" style="position:relative;">
+    <img src="https://www.shopmindu.com/cdn/shop/files/ChaquetaTangiPink-2.jpg?v=1730224268&width=800" alt="Chaqueta artesanal Mindú" style="width:100%;height:100%;object-fit:cover;min-height:520px;display:block;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(20,10,5,0.75) 0%, rgba(20,10,5,0.1) 60%);"></div>
+    <div style="position:absolute;bottom:40px;left:36px;right:36px;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;font-weight:300;color:rgba(255,255,255,0.92);line-height:1.65;border-left:2px solid #C9A96E;padding-left:18px;">
+        "Cada pieza la elegí yo. La toqué, la sentí, la imaginé en ti. Solo traje lo que me enamoró."
+      </p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:rgba(201,169,110,0.85);margin-top:12px;padding-left:20px;">— Josefina, fundadora</p>
+    </div>
+  </div>
+
+  <div class="story-text-side">
+    <p class="section-eyebrow">Nuestra historia</p>
+    <h2 class="section-title">Un viaje que <em>se convirtió</em> en Mindú</h2>
+    <p class="story-body">
+      India fue el lugar que cambió todo para Josefina. Entre colores, texturas y el trabajo de artesanos que transmiten su arte de generación en generación, encontró su lugar feliz.
+      <br><br>
+      Mindú nació de ese amor. De querer traer un pedacito de esa magia a la vida cotidiana de otras mujeres. Cada pieza es seleccionada personalmente en cada viaje — nada que no la haya emocionado llega a tu puerta.
+    </p>
+    <a href="#" class="btn-primary">Conoce nuestra historia</a>
+    <p class="story-firma">— Josefina, fundadora de Mindú</p>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section style="background:var(--ink);padding:0;overflow:hidden;position:relative;height:480px;">
+  <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;opacity:0.6;">
+    <source src="https://cdn.shopify.com/videos/c/o/v/dfed7a1599474c109f6fae6ea1605578.mp4" type="video/mp4">
+  </video>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;">
+    <p style="font-size:10px;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Hecho a mano</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,54px);font-weight:300;color:white;line-height:1.2;margin-bottom:24px;">Cada pieza cuenta<br><em style="font-style:italic;color:var(--gold-light);">una historia</em></h2>
+    <a href="#" style="background:transparent;color:var(--gold-light);border:1px solid var(--gold);padding:13px 32px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;">Ver colección completa</a>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections-section">
+  <div class="section-header">
+    <p class="section-eyebrow">Explora</p>
+    <h2 class="section-title">Las <em>colecciones</em></h2>
+  </div>
+
+  <div class="collections-grid">
+    <div class="collection-card" style="background:none;padding:0;">
+      <img src="https://www.shopmindu.com/cdn/shop/collections/WhatsApp_Image_2025-10-06_at_23.18.34_3.jpg?v=1759973279&width=800" alt="Bolsos Mindú" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+      <div class="collection-info">
+        <p class="collection-eyebrow">Artesanal · Algodón orgánico</p>
+        <h3 class="collection-name">Bolsos<br>& Totes</h3>
+        <a href="#" class="collection-link">Explorar colección →</a>
+      </div>
+    </div>
+    <div class="collection-card" style="background:none;padding:0;">
+      <img src="https://www.shopmindu.com/cdn/shop/collections/WhatsApp_Image_2025-10-06_at_23.18.31_1.jpg?v=1759973308&width=800" alt="Joyas Mindú" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+      <div class="collection-info">
+        <p class="collection-eyebrow">Piezas únicas</p>
+        <h3 class="collection-name">Joyas<br>& Aros</h3>
+        <a href="#" class="collection-link">Explorar →</a>
+      </div>
+    </div>
+    <div class="collection-card" style="background:none;padding:0;">
+      <img src="https://www.shopmindu.com/cdn/shop/collections/chaquetacategoria.jpg?v=1750037028&width=800" alt="Chaquetas Mindú" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+      <div class="collection-info">
+        <p class="collection-eyebrow">Velvet bordado</p>
+        <h3 class="collection-name">Chaquetas</h3>
+        <a href="#" class="collection-link">Explorar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-header">
+    <div>
+      <p class="section-eyebrow">Lo que dicen</p>
+      <h2 class="section-title">La <em>comunidad</em> Mindú</h2>
+    </div>
+    <div class="reviews-rating">
+      <div class="rating-num">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">Basado en 99 reseñas verificadas</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Mi Chaqueta Selva es espectacular. La calidad del velvet y los bordados son de otro nivel. Se nota que es un producto hecho con amor."</p>
+      <div class="review-author">
+        <div class="review-avatar av1">IV</div>
+        <div>
+          <p class="review-name">Ignacia V.</p>
+          <p class="review-verified">✓ Compra verificada</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"El envío fue rapidísimo y el packaging es precioso. Comprar en Mindú se siente como recibir un regalo. 100% recomendadas."</p>
+      <div class="review-author">
+        <div class="review-avatar av2">NF</div>
+        <div>
+          <p class="review-name">Nacho F.</p>
+          <p class="review-verified">✓ Compra verificada</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Estaba buscando accesorios únicos y encontré un tesoro. Mis aros son mis favoritos — siempre me preguntan de dónde son."</p>
+      <div class="review-author">
+        <div class="review-avatar av3">MV</div>
+        <div>
+          <p class="review-name">Maca V.</p>
+          <p class="review-verified">✓ Compra verificada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CAPTURE -->
+<section class="email-section">
+  <div class="email-text">
+    <p class="section-eyebrow">No te pierdas nada</p>
+    <h2 class="email-title">Sé la primera en saber<br>cuándo llegan <em>nuevas piezas</em><br>desde India</h2>
+    <p class="email-sub">Las colecciones de Mindú son limitadas. Regístrate y recibe acceso anticipado + 10% de descuento en tu primera compra.</p>
+  </div>
+
+  <div>
+    <form class="email-form" onsubmit="return false;">
+      <input class="email-input" type="text" placeholder="Tu nombre">
+      <input class="email-input" type="email" placeholder="tu@email.com">
+      <button class="email-submit" type="submit">Quiero acceso anticipado →</button>
+      <a href="https://wa.me/56966283691" class="email-wsp">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        O escríbenos por WhatsApp
+      </a>
+      <p class="email-privacy">Sin spam. Puedes cancelar cuando quieras.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-header">
+    <p class="section-eyebrow">Resolvemos tus dudas</p>
+    <h2 class="section-title">Preguntas <em>frecuentes</em></h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Son productos originales de India?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Sí, 100% auténtico. Cada pieza es seleccionada personalmente por Josefina en sus viajes a India. Trabajamos directamente con artesanos locales usando técnicas tradicionales como el Block Print, el bordado a mano y el tejido artesanal.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cuánto demora el envío y cuánto cuesta?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Enviamos a todo Chile vía BlueExpress en 3 a 5 días hábiles. El costo se calcula al finalizar la compra según tu región. Despachamos desde Santiago para que llegue lo antes posible.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Tienen política de cambios o devoluciones?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Tienes 30 días para solicitar un cambio si el producto no te convence. Solo debe estar sin uso y en su empaque original. Escríbenos por WhatsApp y gestionamos todo de forma rápida y simple.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Qué medios de pago aceptan?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Puedes pagar con Tarjeta de Crédito o Débito (Redcompra) a través de Mercado Pago — incluso en cuotas sin interés — o por Transferencia Bancaria directa. Todos los pagos son 100% seguros.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="footer-logo">
+        <img src="https://www.shopmindu.com/cdn/shop/files/MINDU_1.png?v=1728595338&width=300" alt="Mindú" style="height:32px;width:auto;filter:brightness(0) invert(1);opacity:0.85;">
+      </a>
+      <p class="footer-about">Piezas artesanales traídas directamente desde India por Josefina, su fundadora. No es solo moda: es un puente entre culturas.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="#">Bolsos & Totes</a></li>
+        <li><a href="#">Chaquetas</a></li>
+        <li><a href="#">Joyas & Aros</a></li>
+        <li><a href="#">Ver todo</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#">Nuestra historia</a></li>
+        <li><a href="#">Políticas de envío</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">Instagram @mindu.cl</a></li>
+        <li><a href="#">WhatsApp +56 9 6628 3691</a></li>
+        <li><a href="#">minduatelier@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Mindú. Todos los derechos reservados.</span>
+    <div class="payment-icons">
+      <span class="payment-chip">Visa</span>
+      <span class="payment-chip">Mastercard</span>
+      <span class="payment-chip">Redcompra</span>
+      <span class="payment-chip">Mercado Pago</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/56966283691?text=Hola%20Mindú%2C%20tengo%20una%20consulta" class="wsp-float" target="_blank">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<div class="wsp-tooltip">¿Tienes dudas? Escríbenos ✨</div>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
